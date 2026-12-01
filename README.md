@@ -52,24 +52,24 @@ Everything in the cluster comes from this repository: a change is a commit to `m
 ---
 ## ✨ App Dashboard
 
-| Name | What it is doing | Address | Data | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Kavita** | Self-hosted digital library | `kavita.kacperjedynak.pl` | config on Longhorn, books on the NAS | 🟢 Production |
-| **Mealie** | Recipe management application | `meal.kacperjedynak.pl` | Longhorn | 🟢 Production |
-| **Beszel** | Lightweight monitoring tool with S.M.A.R.T. disk health | `beszel.kacperjedynak.pl` | Longhorn | 🟢 Production |
-| **n8n** | Workflow automation / low-code pipelines | `n8n.kacperjedynak.pl` | Postgres + Longhorn | 🟢 Production |
-| **Vaultwarden** | Lightweight password manager (Bitwarden server) | `vault.kacperjedynak.pl` | directly on the NAS | 🟢 Production |
-| **Roampage** | Dashboard / landing page with health checks and service management | `home.kacperjedynak.pl` | Longhorn | 🟢 Production |
-| **Firefly III** | Self-hosted personal finance and budgeting manager | `firefly.kacperjedynak.pl` | Postgres + Longhorn | 🟢 Production |
-| **Docmost** | Collaborative wiki and documentation | `docs.kacperjedynak.pl` | Postgres + Redis + Longhorn | 🟢 Production |
-| **BentoPDF** | Self-hosted PDF toolkit | `pdf.kacperjedynak.pl` | – | 🟢 Production |
-| **File Browser** | Web file manager for files stored on the NAS | `files.kacperjedynak.pl` | files on the NAS, DB on Longhorn | 🟡 Prepared, not deployed yet |
-| **Syncthing** | Continuous file synchronization | `sync.kacperjedynak.pl` | config on Longhorn, files on the NAS | 🟡 Prepared, not deployed yet |
-| **Adguard** | Network-wide ad and tracker blocking with DNS-level protection | – | Longhorn | ⚪ Inactive |
-| **Homepage** | Dashboard / landing page | – | – | ⚪ Inactive |
-| **Wordpress + mariadb + phpmyadmin** | CMS with database stack | – | Longhorn | ⚪ Inactive |
-| **Ollama + open web UI** | Local AI stack with web interface | – | Longhorn | ⚪ Inactive |
-| **qBittorrent** | Torrent client with web UI | – | NAS USB share | ⚪ Inactive |
+| Name | What it is doing | Data | Status |
+| :--- | :--- | :--- | :--- |
+| **Kavita** | Self-hosted digital library | config on Longhorn, books on the NAS | 🟢 Production |
+| **Mealie** | Recipe management application | Longhorn | 🟢 Production |
+| **Beszel** | Lightweight monitoring tool with S.M.A.R.T. disk health | Longhorn | 🟢 Production |
+| **n8n** | Workflow automation / low-code pipelines | Postgres + Longhorn | 🟢 Production |
+| **Vaultwarden** | Lightweight password manager (Bitwarden server) | directly on the NAS | 🟢 Production |
+| **Roampage** | Dashboard / landing page with health checks and service management | Longhorn | 🟢 Production |
+| **Firefly III** | Self-hosted personal finance and budgeting manager | Postgres + Longhorn | 🟢 Production |
+| **Docmost** | Collaborative wiki and documentation | Postgres + Redis + Longhorn | 🟢 Production |
+| **BentoPDF** | Self-hosted PDF toolkit | – | 🟢 Production |
+| **File Browser** | Web file manager for files stored on the NAS | files on the NAS, DB on Longhorn | 🟡 Prepared, not deployed yet |
+| **Syncthing** | Continuous file synchronization | config on Longhorn, files on the NAS | 🟡 Prepared, not deployed yet |
+| **Adguard** | Network-wide ad and tracker blocking with DNS-level protection | Longhorn | ⚪ Inactive |
+| **Homepage** | Dashboard / landing page | – | ⚪ Inactive |
+| **Wordpress + mariadb + phpmyadmin** | CMS with database stack | Longhorn | ⚪ Inactive |
+| **Ollama + open web UI** | Local AI stack with web interface | Longhorn | ⚪ Inactive |
+| **qBittorrent** | Torrent client with web UI | NAS USB share | ⚪ Inactive |
 
 🟢 runs in the cluster and is managed by ArgoCD · 🟡 manifest ready, no ArgoCD application yet · ⚪ kept in the repo, not running
 
@@ -142,12 +142,12 @@ All apps run in the `default` namespace. The ArgoCD `Application` objects are cr
 ---
 ## 🛠️ Infrastructure Specs
 
-| Role | Hardware | Address | Specs |
-| :--- | :--- | :--- | :--- |
-| **Main Server** | Fujitsu Esprimo Q957 | `192.168.100.10` | Intel i5-7500T, 32 GB RAM – Proxmox VE (NVMe + HDD) |
-| **K8s control plane** | VM on the main server | `192.168.100.14` | k3s server + cron jobs with scripts |
-| **Worker Node** | Fujitsu Esprimo Q957 | `192.168.100.15` | Intel i5-7500T – bare-metal k3s agent |
-| **Storage NAS** | Synology DS213j | `192.168.100.91` | NFS storage for app data and backups |
+| Role | Hardware | Specs |
+| :--- | :--- | :--- |
+| **Main Server** | Fujitsu Esprimo Q957 | Intel i5-7500T, 32 GB RAM – Proxmox VE (NVMe + HDD) |
+| **K8s control plane** | VM on the main server | k3s server + cron jobs with scripts |
+| **Worker Node** | Fujitsu Esprimo Q957 | Intel i5-7500T – bare-metal k3s agent |
+| **Storage NAS** | Synology DS213j | NFS storage for app data and backups |
 
 Beszel monitors both nodes (agent as a DaemonSet) and the Proxmox host (agent as a systemd service).
 
