@@ -182,6 +182,12 @@ spec:
         app: firefly
 
     spec:
+      # Obraz fireflyiii/core dziala od startu jako www-data (33:33).
+      # fsGroup nadaje grupie 33 zapis na wolumenie upload (Longhorn, root:root 755).
+      securityContext:
+        fsGroup: 33
+        fsGroupChangePolicy: OnRootMismatch
+
       initContainers:
         - name: wait-for-postgres
           image: postgres:16-alpine
