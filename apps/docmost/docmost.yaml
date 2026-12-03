@@ -231,7 +231,7 @@ spec:
     spec:
       containers:
         - name: docmost
-          image: docmost/docmost:0.95.0 # pinned; to upgrade, change the tag here (back up Postgres first)
+          image: docmost/docmost:0.98.1 # pinned; to upgrade, change the tag here (back up Postgres first)
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
