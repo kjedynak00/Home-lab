@@ -165,7 +165,7 @@ spec:
               add: ["SYS_PTRACE"]
             allowPrivilegeEscalation: true
           image: henrygd/beszel-agent:0.21.2-alpine
-          imagePullPolicy: Always
+          imagePullPolicy: IfNotPresent
           resources:
             requests:
               memory: "64Mi"

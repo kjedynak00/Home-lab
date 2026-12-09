@@ -52,6 +52,7 @@ spec:
       labels:
         app: docmost-postgres
     spec:
+      terminationGracePeriodSeconds: 120 # let postgres finish a clean shutdown (checkpoint) before SIGKILL
       containers:
         - name: postgres
           image: postgres:16.16
@@ -82,6 +83,17 @@ spec:
                   name: docmost-secret
                   key: postgres-password
 
+          # startupProbe gives crash recovery (WAL replay) up to 10 min; liveness only starts after it passes
+          startupProbe:
+            exec:
+              command:
+                - pg_isready
+                - -U
+                - docmost
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 60
+
           livenessProbe:
             exec:
               command:
@@ -89,9 +101,9 @@ spec:
                 - -U
                 - docmost
             initialDelaySeconds: 30
-            periodSeconds: 15
+            periodSeconds: 30
             timeoutSeconds: 5
-            failureThreshold: 3
+            failureThreshold: 6
 
           readinessProbe:
             exec:

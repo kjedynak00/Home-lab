@@ -55,6 +55,8 @@ spec:
         app: firefly-postgres
 
     spec:
+      terminationGracePeriodSeconds: 120 # let postgres finish a clean shutdown (checkpoint) before SIGKILL
+
       containers:
         - name: postgres
           image: postgres:16.16-alpine
@@ -103,7 +105,7 @@ spec:
                 - pg_isready -U firefly -d firefly
             periodSeconds: 5
             timeoutSeconds: 3
-            failureThreshold: 30
+            failureThreshold: 120 # up to 10 min for crash recovery (WAL replay)
 
           readinessProbe:
             exec:
@@ -124,8 +126,8 @@ spec:
                 - pg_isready -U firefly -d firefly
             initialDelaySeconds: 15
             periodSeconds: 30
-            timeoutSeconds: 3
-            failureThreshold: 3
+            timeoutSeconds: 5
+            failureThreshold: 6
 
           volumeMounts:
             - name: postgres-data

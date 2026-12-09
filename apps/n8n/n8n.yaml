@@ -47,6 +47,7 @@ spec:
       labels:
         app: n8n-postgres
     spec:
+      terminationGracePeriodSeconds: 120 # let postgres finish a clean shutdown (checkpoint) before SIGKILL
       securityContext:
         fsGroup: 999
       initContainers:
@@ -93,6 +94,25 @@ spec:
                   key: POSTGRES_PASSWORD
             - name: PGDATA
               value: /var/lib/postgresql/data/pgdata
+          # no livenessProbe on purpose: a restart during crash recovery only makes it worse
+          startupProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3
           volumeMounts:
             - name: n8n-postgres-data
               mountPath: /var/lib/postgresql/data
@@ -161,7 +181,7 @@ spec:
               drop: ["ALL"]
             allowPrivilegeEscalation: false
           image: docker.n8n.io/n8nio/n8n:3.6.0
-          imagePullPolicy: Always
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5678
           env:

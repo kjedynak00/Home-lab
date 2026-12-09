@@ -117,6 +117,8 @@ metadata:
     argocd.argoproj.io/sync-wave: "5"
 spec:
   replicas: 1
+  strategy:
+    type: Recreate  # RWO volume: never run two pods on it at once
   selector:
     matchLabels:
       app: qbittorrent
