@@ -37,6 +37,8 @@ metadata:
   name: n8n-postgres
 spec:
   replicas: 1
+  strategy:
+    type: Recreate  # RWO volume: never run two pods on it at once
   selector:
     matchLabels:
       app: n8n-postgres
@@ -125,6 +127,8 @@ metadata:
   name: n8n
 spec:
   replicas: 1
+  strategy:
+    type: Recreate  # RWO volume: never run two pods on it at once
   selector:
     matchLabels:
       app: n8n
