@@ -6,6 +6,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: n8n-pvc
 spec:
+  storageClassName: longhorn  # explicit: the cluster has two default StorageClasses
   accessModes:
     - ReadWriteOnce
   resources:
@@ -21,6 +22,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: n8n-postgres-pvc
 spec:
+  storageClassName: longhorn  # explicit: the cluster has two default StorageClasses
   accessModes:
     - ReadWriteOnce
   resources:

@@ -71,22 +71,6 @@ spec:
 
 ---
 # =========================
-# PV - config
-# =========================
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: kavita-config-pv
-spec:
-  capacity:
-    storage: 2Gi
-  accessModes:
-    - ReadWriteOnce
-  hostPath:
-    path: /data/kavita/config
-
----
-# =========================
 # PVC - config
 # =========================
 apiVersion: v1
@@ -110,6 +94,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: kavita-data-pvc
 spec:
+  storageClassName: longhorn  # explicit: the cluster has two default StorageClasses
   accessModes:
     - ReadWriteOnce
   resources:

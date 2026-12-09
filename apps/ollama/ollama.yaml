@@ -3,6 +3,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: ollama-pvc
 spec:
+  storageClassName: longhorn  # explicit: the cluster has two default StorageClasses
   accessModes:
     - ReadWriteOnce
   resources:
@@ -14,6 +15,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: open-webui-pvc
 spec:
+  storageClassName: longhorn  # explicit: the cluster has two default StorageClasses
   accessModes:
     - ReadWriteOnce
   resources:
