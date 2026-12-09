@@ -52,6 +52,7 @@ spec:
       labels:
         app: vaultwarden
     spec:
+      terminationGracePeriodSeconds: 60  # let SQLite finish writes on shutdown
       containers:
         - name: vaultwarden
           image: vaultwarden/server:1.37.5
@@ -68,6 +69,15 @@ spec:
 
             - name: INVITATIONS_ALLOWED
               value: "false"
+
+          # startupProbe: DB migrations on start must never be killed by liveness
+          startupProbe:
+            httpGet:
+              path: /alive
+              port: 80
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 60  # up to 10 min
 
           livenessProbe:
             httpGet:

@@ -17,6 +17,7 @@ spec:
       labels:
         app: kavita
     spec:
+      terminationGracePeriodSeconds: 60  # let SQLite finish writes on shutdown
       containers:
         - name: kavita
           image: lscr.io/linuxserver/kavita:v0.9.1.4-ls135
@@ -27,12 +28,22 @@ spec:
               port: 5000
             initialDelaySeconds: 60
             periodSeconds: 10
+          # startupProbe: DB migrations on start must never be killed by liveness
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 60  # up to 10 min
           livenessProbe:
             httpGet:
               path: /health
               port: 5000
             initialDelaySeconds: 65
             periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 6
           resources:
             requests:
               memory: "500Mi"

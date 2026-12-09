@@ -33,6 +33,7 @@ spec:
       labels:
         app: mealie
     spec:
+      terminationGracePeriodSeconds: 60  # let SQLite finish writes on shutdown
       securityContext:
         fsGroup: 1000
       containers:
@@ -73,6 +74,13 @@ spec:
                 secretKeyRef:
                   name: mealie-secrets
                   key: MEALIE_ADMIN_PASSWORD
+          # startupProbe: DB migrations on start must never be killed by liveness
+          startupProbe:
+            tcpSocket:
+              port: 9000
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 60  # up to 10 min
           livenessProbe:
             tcpSocket:
               port: 9000
