@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: kavita
-          image: lscr.io/linuxserver/kavita:latest
+          image: lscr.io/linuxserver/kavita:v0.9.1.4-ls135
           imagePullPolicy: Always #autoupdate to latest version
           readinessProbe:
             httpGet:

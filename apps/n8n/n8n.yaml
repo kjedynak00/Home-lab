@@ -51,7 +51,7 @@ spec:
         - name: fix-permissions
           securityContext:
             runAsUser: 0
-          image: busybox
+          image: busybox:1.38.0
           command:
             - sh
             - -c
@@ -69,7 +69,7 @@ spec:
               drop: ["ALL"]
               add: ["CHOWN", "DAC_OVERRIDE", "FOWNER", "SETUID", "SETGID"]
             allowPrivilegeEscalation: false
-          image: postgres:16-alpine
+          image: postgres:16.14-alpine
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5432
@@ -139,7 +139,7 @@ spec:
         - name: fix-permissions
           securityContext:
             runAsUser: 0
-          image: busybox
+          image: busybox:1.38.0
           command:
             - sh
             - -c
@@ -156,7 +156,7 @@ spec:
             capabilities:
               drop: ["ALL"]
             allowPrivilegeEscalation: false
-          image: docker.n8n.io/n8nio/n8n:latest
+          image: docker.n8n.io/n8nio/n8n:3.5.5
           imagePullPolicy: Always
           ports:
             - containerPort: 5678

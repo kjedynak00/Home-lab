@@ -45,7 +45,7 @@ spec:
             capabilities:
               drop: ["ALL"]
             allowPrivilegeEscalation: false
-          image: henrygd/beszel:latest
+          image: henrygd/beszel:0.21.2
           resources:
             requests:
               memory: "128Mi"
@@ -162,7 +162,7 @@ spec:
             capabilities:
               add: ["SYS_PTRACE"]
             allowPrivilegeEscalation: true
-          image: henrygd/beszel-agent:alpine 
+          image: henrygd/beszel-agent:0.21.2-alpine
           imagePullPolicy: Always
           resources:
             requests:

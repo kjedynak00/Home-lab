@@ -41,7 +41,7 @@ spec:
     spec:
       containers:
         - name: roampage
-          image: anagraphy/roampage:latest
+          image: anagraphy/roampage:1.1.2
           imagePullPolicy: Always
 
           resources:

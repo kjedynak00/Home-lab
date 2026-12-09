@@ -1,0 +1,38 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Warsaw",
+  "labels": ["renovate"],
+  "kubernetes": {
+    "managerFilePatterns": ["/^apps/.+\\.ya?ml$/", "/^backups/.+\\.ya?ml$/"]
+  },
+  "ignorePaths": [
+    "apps/adguard/**",
+    "apps/bentopdf/**",
+    "apps/file-browser/**",
+    "apps/homepage/**",
+    "apps/ollama/**",
+    "apps/qbittorrent/**",
+    "apps/syncthing/**",
+    "apps/wordpress-stack/**"
+  ],
+  "packageRules": [
+    {
+      "description": "Major Postgres/Redis wymaga dump/restore - bez automatycznych PR-ów",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["postgres", "redis"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Firefly III: tagi w formacie version-6.7.15",
+      "matchPackageNames": ["fireflyiii/core"],
+      "versioning": "regex:^version-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "description": "linuxserver: tagi w formacie v0.9.1.4-ls135",
+      "matchPackageNames": ["lscr.io/linuxserver/kavita"],
+      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)-ls(?<revision>\\d+)$"
+    }
+  ]
+}
