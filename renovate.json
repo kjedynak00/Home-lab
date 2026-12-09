@@ -13,7 +13,6 @@
     "managerFilePatterns": ["/^apps/.+\\.ya?ml$/", "/^backups/.+\\.ya?ml$/"]
   },
   "ignorePaths": [
-    "apps/adguard/**",
     "apps/bentopdf/**",
     "apps/file-browser/**",
     "apps/homepage/**",

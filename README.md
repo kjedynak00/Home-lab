@@ -66,7 +66,6 @@ Everything in the cluster comes from this repository: a change is a commit to `m
 | **Docmost** | Collaborative wiki and documentation | Postgres + Redis + Longhorn | 🟢 Production |
 | **File Browser** | Web file manager for files stored on the NAS | files on the NAS, DB on Longhorn | 🟡 Prepared, not deployed yet |
 | **Syncthing** | Continuous file synchronization | config on Longhorn, files on the NAS | 🟡 Prepared, not deployed yet |
-| **Adguard** | Network-wide ad and tracker blocking with DNS-level protection | Longhorn | ⚪ Inactive |
 | **Homepage** | Dashboard / landing page | – | ⚪ Inactive |
 | **Wordpress + mariadb + phpmyadmin** | CMS with database stack | Longhorn | ⚪ Inactive |
 | **Ollama + open web UI** | Local AI stack with web interface | Longhorn | ⚪ Inactive |
@@ -119,7 +118,7 @@ Home-lab/
 │   ├── roampage/
 │   ├── syncthing/
 │   ├── vaultwarden/
-│   └── ...              # inactive apps: adguard, bentopdf, homepage, ollama, qbittorrent, wordpress-stack
+│   └── ...              # inactive apps: bentopdf, homepage, ollama, qbittorrent, wordpress-stack
 ├── backups/    # Longhorn recurring backup + nightly Postgres dumps
 └── renovate.json  # Renovate config: which files to scan, version rules
 ```
