@@ -7,6 +7,7 @@ Production Kubernetes homelab powered by ArgoCD – YAML manifests for daily app
 ![Proxmox](https://img.shields.io/badge/Proxmox-VE-orange)
 ![Kubernetes](https://img.shields.io/badge/k3s-v1.36-blue)
 ![Longhorn](https://img.shields.io/badge/Longhorn-v1.12-purple)
+![Renovate](https://img.shields.io/badge/Renovate-enabled-1A1F6C?logo=renovatebot)
 ![Maintenance](https://img.shields.io/badge/Maintained-Yes-brightgreen)
 
 
@@ -29,6 +30,7 @@ Everything in the cluster comes from this repository: a change is a commit to `m
 | **Ingress** | Traefik (bundled with k3s) |
 | **External access** | Cloudflare Tunnel + Cloudflare Access (no open ports on the router) |
 | **Monitoring** | Beszel – CPU, RAM, disks, temperatures and S.M.A.R.T. disk health |
+| **Updates** | Renovate – pinned image tags, update PRs opened automatically ([`renovate.json`](renovate.json)) |
 
 ---
 ## 🗺️ How it works
@@ -81,6 +83,7 @@ Everything in the cluster comes from this repository: a change is a commit to `m
 - **Monthly summary** – on the 1st of every month: spending per category compared with the previous month, sent to Discord
 - **Free games (n8n)** – notifications about free games
 - **Heartbeat monitoring** – Beszel pings healthchecks.io, so an outage of the monitoring itself is also noticed
+- **Image updates (Renovate)** – a bot scans the manifests and opens a pull request for every new image version; the [Dependency Dashboard](https://github.com/kjedynak00/Home-lab/issues/3) issue lists everything it tracks
 - **Daily report and auto-updates** – shell scripts run by cron on the control-plane node (kept in the separate `bash-scripts` repo)
 
 ---
@@ -117,7 +120,8 @@ Home-lab/
 │   ├── syncthing/
 │   ├── vaultwarden/
 │   └── ...              # inactive apps: adguard, bentopdf, homepage, ollama, qbittorrent, wordpress-stack
-└── backups/    # Longhorn recurring backup + nightly Postgres dumps
+├── backups/    # Longhorn recurring backup + nightly Postgres dumps
+└── renovate.json  # Renovate config: which files to scan, version rules
 ```
 
 All apps run in the `default` namespace. The ArgoCD `Application` objects are created in the cluster and point at a folder in this repo (for example `apps/docmost`).
@@ -136,7 +140,12 @@ All apps run in the `default` namespace. The ArgoCD `Application` objects are cr
 4. Add the hostname to the Cloudflare Tunnel and an Access policy.
 5. If it has a Postgres database, add it to the dump job in `backups/backups.yaml`.
 
-**Upgrade an app** – most images use `latest`. Pinned images (for example Docmost `0.95.0`) are upgraded by changing the tag – back up Postgres first.
+**Upgrade an app** – every active app uses a pinned image tag (no `latest`). Upgrades come from [Renovate](https://docs.renovatebot.com/):
+1. Renovate opens a PR with the new tag and the release notes.
+2. Read the notes, merge the PR – ArgoCD rolls it out.
+3. Apps with Postgres (Firefly, n8n, Docmost): make sure there is a fresh dump first. Rollback = revert the PR.
+
+Major Postgres/Redis upgrades are disabled in Renovate – they need a dump/restore and are done by hand. Inactive apps are ignored.
 
 ---
 ## 🛠️ Infrastructure Specs
