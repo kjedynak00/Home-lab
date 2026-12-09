@@ -57,7 +57,7 @@ spec:
     spec:
       containers:
         - name: postgres
-          image: postgres:16-alpine
+          image: postgres:16.14-alpine
           imagePullPolicy: IfNotPresent
 
           resources:
@@ -190,7 +190,7 @@ spec:
 
       initContainers:
         - name: wait-for-postgres
-          image: postgres:16-alpine
+          image: postgres:16.14-alpine
           imagePullPolicy: IfNotPresent
 
           env:
@@ -216,7 +216,7 @@ spec:
 
       containers:
         - name: firefly
-          image: fireflyiii/core
+          image: fireflyiii/core:version-6.7.15
           #imagePullPolicy: Always
 
           resources:
