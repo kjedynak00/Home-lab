@@ -129,3 +129,87 @@ spec:
               nfs:
                 server: 192.168.100.91
                 path: /volume1/NAS/home-lab/data/backups
+
+---
+# =========================
+# VAULTWARDEN - nightly backup of the SQLite DB + keys/attachments to the NAS (kept 30 days)
+# sqlite3 .backup makes a consistent copy of the live DB (read-only connection, Vaultwarden keeps running)
+# =========================
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: vaultwarden-backup
+  namespace: default
+spec:
+  schedule: "0 4 * * *"
+  timeZone: Europe/Warsaw
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 900
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: sqlite-backup
+              image: alpine:3.22
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -eu
+                  apk add --no-cache sqlite >/dev/null
+                  OUT=/backups/vaultwarden
+                  DATE="$(date +%F)"
+                  TMP="$(mktemp -d)"
+
+                  # consistent copy of the live DB; mode=ro never writes to db.sqlite3
+                  sqlite3 "file:/data/db.sqlite3?mode=ro" ".backup '$TMP/db.sqlite3'"
+                  CHECK="$(sqlite3 "$TMP/db.sqlite3" 'PRAGMA integrity_check;')"
+                  if [ "$CHECK" != "ok" ]; then
+                    echo "integrity_check failed: $CHECK" >&2
+                    exit 1
+                  fi
+
+                  # without rsa_key* every client is logged out after a restore
+                  cp /data/rsa_key* "$TMP/"
+                  [ -f /data/config.json ] && cp /data/config.json "$TMP/"
+                  for d in attachments sends; do
+                    [ -d "/data/$d" ] && cp -r "/data/$d" "$TMP/"
+                  done
+
+                  mkdir -p "$OUT"
+                  tar czf "$OUT/$DATE.tar.gz.tmp" -C "$TMP" .
+                  chmod 600 "$OUT/$DATE.tar.gz.tmp"
+                  mv "$OUT/$DATE.tar.gz.tmp" "$OUT/$DATE.tar.gz"
+                  echo "OK vaultwarden $(du -h "$OUT/$DATE.tar.gz" | cut -f1)"
+
+                  # remove backups older than 30 days (only after a successful run)
+                  find "$OUT" -maxdepth 1 -name '*.tar.gz' -mtime +30 -delete
+              env:
+                - name: TZ
+                  value: Europe/Warsaw
+              resources:
+                requests:
+                  memory: "32Mi"
+                  cpu: "20m"
+                limits:
+                  memory: "128Mi"
+                  cpu: "250m"
+              volumeMounts:
+                - name: vaultwarden-data
+                  mountPath: /data
+                - name: backups
+                  mountPath: /backups
+          volumes:
+            - name: vaultwarden-data
+              nfs:
+                server: 192.168.100.91
+                path: /volume1/NAS/home-lab/data/vaultwarden
+            - name: backups
+              nfs:
+                server: 192.168.100.91
+                path: /volume1/NAS/home-lab/data/backups
