@@ -20,7 +20,7 @@ spec:
       terminationGracePeriodSeconds: 60  # let SQLite finish writes on shutdown
       containers:
         - name: kavita
-          image: lscr.io/linuxserver/kavita:v0.9.1.4-ls135
+          image: lscr.io/linuxserver/kavita:v0.9.1.4-ls136
           imagePullPolicy: IfNotPresent
           readinessProbe:
             httpGet:
