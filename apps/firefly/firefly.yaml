@@ -218,7 +218,7 @@ spec:
 
       containers:
         - name: firefly
-          image: fireflyiii/core:version-6.7.17
+          image: fireflyiii/core:version-6.7.19
           #imagePullPolicy: Always
 
           resources:
