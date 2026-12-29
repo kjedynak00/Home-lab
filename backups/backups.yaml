@@ -42,7 +42,7 @@ spec:
           restartPolicy: Never
           containers:
             - name: pg-dump
-              image: postgres:16.16-alpine
+              image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
               command:
                 - /bin/sh
                 - -c
@@ -155,7 +155,7 @@ spec:
           restartPolicy: Never
           containers:
             - name: sqlite-backup
-              image: alpine:3.25
+              image: alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
               command:
                 - /bin/sh
                 - -c
