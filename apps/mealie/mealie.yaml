@@ -33,8 +33,11 @@ spec:
       labels:
         app: mealie
     spec:
+      automountServiceAccountToken: false # no app here talks to the Kubernetes API
       terminationGracePeriodSeconds: 60  # let SQLite finish writes on shutdown
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       containers:
         - name: mealie
