@@ -55,7 +55,7 @@ spec:
       terminationGracePeriodSeconds: 60  # let SQLite finish writes on shutdown
       containers:
         - name: vaultwarden
-          image: vaultwarden/server:1.37.5
+          image: vaultwarden/server:1.38.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
