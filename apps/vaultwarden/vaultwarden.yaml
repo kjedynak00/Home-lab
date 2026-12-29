@@ -52,9 +52,15 @@ spec:
       labels:
         app: vaultwarden
     spec:
+      automountServiceAccountToken: false # no app here talks to the Kubernetes API
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       terminationGracePeriodSeconds: 60  # let SQLite finish writes on shutdown
       containers:
         - name: vaultwarden
+          securityContext:
+            allowPrivilegeEscalation: false
           image: vaultwarden/server:1.38.0
           imagePullPolicy: IfNotPresent
           ports:
