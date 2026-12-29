@@ -39,8 +39,14 @@ spec:
         app: roampage
 
     spec:
+      automountServiceAccountToken: false # no app here talks to the Kubernetes API
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: roampage
+          securityContext:
+            allowPrivilegeEscalation: false
           image: anagraphy/roampage:1.1.2
           imagePullPolicy: IfNotPresent
 
