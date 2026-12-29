@@ -49,12 +49,16 @@ spec:
       labels:
         app: n8n-postgres
     spec:
+      automountServiceAccountToken: false # no app here talks to the Kubernetes API
       terminationGracePeriodSeconds: 120 # let postgres finish a clean shutdown (checkpoint) before SIGKILL
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 999
       initContainers:
         - name: fix-permissions
           securityContext:
+            allowPrivilegeEscalation: false
             runAsUser: 0
           image: busybox:1.38.0
           command:
@@ -159,11 +163,15 @@ spec:
       labels:
         app: n8n
     spec:
+      automountServiceAccountToken: false # no app here talks to the Kubernetes API
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       initContainers:
         - name: fix-permissions
           securityContext:
+            allowPrivilegeEscalation: false
             runAsUser: 0
           image: busybox:1.38.0
           command:
