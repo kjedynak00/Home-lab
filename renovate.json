@@ -62,6 +62,11 @@
       "groupName": "beszel"
     },
     {
+      "description": "Osobny PR na patch, gdy minor czeka na zatwierdzenie - inaczej nowy minor zasłania poprawki bezpieczeństwa",
+      "matchPackageNames": ["docker.n8n.io/n8nio/n8n", "docmost/docmost", "henrygd/beszel", "henrygd/beszel-agent", "lscr.io/linuxserver/kavita"],
+      "separateMinorPatch": true
+    },
+    {
       "description": "n8n: nowy minor najpierw wychodzi jako beta - zatwierdzaj, gdy na GitHubie nie ma już flagi Pre-release",
       "matchPackageNames": ["docker.n8n.io/n8nio/n8n"],
       "matchUpdateTypes": ["minor"],
