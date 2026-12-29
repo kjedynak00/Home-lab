@@ -17,9 +17,15 @@ spec:
       labels:
         app: kavita
     spec:
+      automountServiceAccountToken: false # no app here talks to the Kubernetes API
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       terminationGracePeriodSeconds: 60  # let SQLite finish writes on shutdown
       containers:
         - name: kavita
+          securityContext:
+            allowPrivilegeEscalation: false
           image: lscr.io/linuxserver/kavita:v0.9.1.4-ls136
           imagePullPolicy: IfNotPresent
           readinessProbe:
