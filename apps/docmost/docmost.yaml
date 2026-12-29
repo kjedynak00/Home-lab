@@ -52,9 +52,15 @@ spec:
       labels:
         app: docmost-postgres
     spec:
+      automountServiceAccountToken: false # no app here talks to the Kubernetes API
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       terminationGracePeriodSeconds: 120 # let postgres finish a clean shutdown (checkpoint) before SIGKILL
       containers:
         - name: postgres
+          securityContext:
+            allowPrivilegeEscalation: false
           image: postgres:16.16
           imagePullPolicy: IfNotPresent
           ports:
@@ -170,8 +176,14 @@ spec:
       labels:
         app: docmost-redis
     spec:
+      automountServiceAccountToken: false # no app here talks to the Kubernetes API
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: redis
+          securityContext:
+            allowPrivilegeEscalation: false
           image: redis:7.4.12-alpine
           imagePullPolicy: IfNotPresent
           ports:
@@ -245,8 +257,14 @@ spec:
       labels:
         app: docmost
     spec:
+      automountServiceAccountToken: false # no app here talks to the Kubernetes API
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: docmost
+          securityContext:
+            allowPrivilegeEscalation: false
           image: docmost/docmost:0.98.2 # pinned; to upgrade, change the tag here (back up Postgres first)
           imagePullPolicy: IfNotPresent
           ports:
