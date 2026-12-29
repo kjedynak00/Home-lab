@@ -56,7 +56,7 @@ spec:
         - name: fix-permissions
           securityContext:
             runAsUser: 0
-          image: busybox:1.38.0
+          image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
           command:
             - sh
             - -c
@@ -74,7 +74,7 @@ spec:
               drop: ["ALL"]
               add: ["CHOWN", "DAC_OVERRIDE", "FOWNER", "SETUID", "SETGID"]
             allowPrivilegeEscalation: false
-          image: postgres:16.16-alpine
+          image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5432
@@ -165,7 +165,7 @@ spec:
         - name: fix-permissions
           securityContext:
             runAsUser: 0
-          image: busybox:1.38.0
+          image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
           command:
             - sh
             - -c
@@ -182,7 +182,7 @@ spec:
             capabilities:
               drop: ["ALL"]
             allowPrivilegeEscalation: false
-          image: docker.n8n.io/n8nio/n8n:3.7.6
+          image: docker.n8n.io/n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5678
