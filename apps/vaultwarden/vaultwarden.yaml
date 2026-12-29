@@ -69,7 +69,9 @@ spec:
 
             - name: INVITATIONS_ALLOWED
               value: "false"
-
+              
+            - name: DOMAIN
+              value: "https://vault.kacperjedynak.pl"
           # startupProbe: DB migrations on start must never be killed by liveness
           startupProbe:
             httpGet:
