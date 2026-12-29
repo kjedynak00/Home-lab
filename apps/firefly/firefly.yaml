@@ -55,10 +55,16 @@ spec:
         app: firefly-postgres
 
     spec:
+      automountServiceAccountToken: false # no app here talks to the Kubernetes API
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       terminationGracePeriodSeconds: 120 # let postgres finish a clean shutdown (checkpoint) before SIGKILL
 
       containers:
         - name: postgres
+          securityContext:
+            allowPrivilegeEscalation: false
           image: postgres:16.16-alpine
           imagePullPolicy: IfNotPresent
 
@@ -184,14 +190,19 @@ spec:
         app: firefly
 
     spec:
+      automountServiceAccountToken: false # no app here talks to the Kubernetes API
       # Obraz fireflyiii/core dziala od startu jako www-data (33:33).
       # fsGroup nadaje grupie 33 zapis na wolumenie upload (Longhorn, root:root 755).
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 33
         fsGroupChangePolicy: OnRootMismatch
 
       initContainers:
         - name: wait-for-postgres
+          securityContext:
+            allowPrivilegeEscalation: false
           image: postgres:16.16-alpine
           imagePullPolicy: IfNotPresent
 
@@ -218,6 +229,7 @@ spec:
 
       containers:
         - name: firefly
+          # No allowPrivilegeEscalation: false here: the image runs as uid 33 and its init (s6-overlay-suexec) is setuid root.
           image: fireflyiii/core:version-6.7.23
           #imagePullPolicy: Always
 
