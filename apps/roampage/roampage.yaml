@@ -47,7 +47,7 @@ spec:
         - name: roampage
           securityContext:
             allowPrivilegeEscalation: false
-          image: anagraphy/roampage:1.1.2
+          image: anagraphy/roampage:1.1.2@sha256:d5632388183c4db070b10226672982818d719e4b5cbd95a62e48295ec99fce21
           imagePullPolicy: IfNotPresent
 
           resources:
