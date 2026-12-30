@@ -168,5 +168,6 @@ Beszel monitors both nodes (agent as a DaemonSet) and the Proxmox host (agent as
 ---
 ## 👋 Contact
  - Author: Kacper Jedynak
+ - Website: [kacperjedynak.pl](https://kacperjedynak.pl)
  - E-mail: [kacperjedynak00@gmail.com](mailto:kacperjedynak00@gmail.com)
  - Linkedin: [My Profile](https://www.linkedin.com/in/kacper-jedynak/)
