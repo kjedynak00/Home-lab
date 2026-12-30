@@ -12,15 +12,6 @@
   "kubernetes": {
     "managerFilePatterns": ["/^apps/.+\\.ya?ml$/", "/^backups/.+\\.ya?ml$/"]
   },
-  "ignorePaths": [
-    "apps/bentopdf/**",
-    "apps/file-browser/**",
-    "apps/homepage/**",
-    "apps/ollama/**",
-    "apps/qbittorrent/**",
-    "apps/syncthing/**",
-    "apps/wordpress-stack/**"
-  ],
   "packageRules": [
     {
       "description": "Osobny PR na katalog aplikacji - nigdy kilka baz w jednym PR",

@@ -65,14 +65,14 @@ Everything in the cluster comes from this repository: a change is a commit to `m
 | **Firefly III** | Self-hosted personal finance and budgeting manager | Postgres + Longhorn | 🟢 Production |
 | **Docmost** | Collaborative wiki and documentation | Postgres + Redis + Longhorn | 🟢 Production |
 | **File Browser** | Web file manager for files stored on the NAS | files on the NAS, DB on Longhorn | 🟡 Prepared, not deployed yet |
-| **Syncthing** | Continuous file synchronization | config on Longhorn, files on the NAS | 🟡 Prepared, not deployed yet |
-| **Homepage** | Dashboard / landing page | – | ⚪ Inactive |
-| **Wordpress + mariadb + phpmyadmin** | CMS with database stack | Longhorn | ⚪ Inactive |
-| **Ollama + open web UI** | Local AI stack with web interface | Longhorn | ⚪ Inactive |
-| **qBittorrent** | Torrent client with web UI | NAS USB share | ⚪ Inactive |
-| **BentoPDF** | Self-hosted PDF toolkit | – | ⚪ Inactive (removed from ArgoCD 03.12.2026) |
+| **Syncthing** | Continuous file synchronization | config on Longhorn, files on the NAS | ⚪ Archived, never deployed |
+| **Homepage** | Dashboard / landing page | – | ⚪ Archived |
+| **Wordpress + mariadb + phpmyadmin** | CMS with database stack | Longhorn | ⚪ Archived |
+| **Ollama + open web UI** | Local AI stack with web interface | Longhorn | ⚪ Archived |
+| **qBittorrent** | Torrent client with web UI | NAS USB share | ⚪ Archived |
+| **BentoPDF** | Self-hosted PDF toolkit | – | ⚪ Archived (removed from ArgoCD 03.12.2026) |
 
-🟢 runs in the cluster and is managed by ArgoCD · 🟡 manifest ready, no ArgoCD application yet · ⚪ kept in the repo, not running
+🟢 runs in the cluster and is managed by ArgoCD · 🟡 manifest ready, no ArgoCD application yet · ⚪ not running, manifest kept in [`archive/`](archive/)
 
 ---
 ## 🤖 Automation
@@ -116,9 +116,8 @@ Home-lab/
 │   ├── mealie/
 │   ├── n8n/
 │   ├── roampage/
-│   ├── syncthing/
-│   ├── vaultwarden/
-│   └── ...              # inactive apps: bentopdf, homepage, ollama, qbittorrent, wordpress-stack
+│   └── vaultwarden/
+├── archive/    # unused apps, not deployed and not updated: bentopdf, homepage, ollama, qbittorrent, syncthing, wordpress-stack
 ├── backups/    # Longhorn recurring backup + nightly Postgres dumps
 └── renovate.json  # Renovate config: which files to scan, version rules
 ```
@@ -144,7 +143,7 @@ All apps run in the `default` namespace. The ArgoCD `Application` objects are cr
 2. Read the notes, merge the PR – ArgoCD rolls it out.
 3. Apps with Postgres (Firefly, n8n, Docmost): make sure there is a fresh dump first. Rollback = revert the PR.
 
-Major Postgres/Redis upgrades are disabled in Renovate – they need a dump/restore and are done by hand. Inactive apps are ignored.
+Major Postgres/Redis upgrades are disabled in Renovate – they need a dump/restore and are done by hand. Renovate scans only `apps/` and `backups/`, so archived apps are ignored.
 
 ---
 ## 🛠️ Infrastructure Specs
