@@ -65,7 +65,7 @@ spec:
         - name: postgres
           securityContext:
             allowPrivilegeEscalation: false
-          image: postgres:16.16-alpine
+          image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
           imagePullPolicy: IfNotPresent
 
           resources:
@@ -203,7 +203,7 @@ spec:
         - name: wait-for-postgres
           securityContext:
             allowPrivilegeEscalation: false
-          image: postgres:16.16-alpine
+          image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
           imagePullPolicy: IfNotPresent
 
           env:
@@ -230,7 +230,7 @@ spec:
       containers:
         - name: firefly
           # No allowPrivilegeEscalation: false here: the image runs as uid 33 and its init (s6-overlay-suexec) is setuid root.
-          image: fireflyiii/core:version-6.7.23
+          image: fireflyiii/core:version-6.7.23@sha256:7dcdf25e2cbed5370c4e42ddd641835f04e30fd11818befc88a3831b08214613
           #imagePullPolicy: Always
 
           resources:
