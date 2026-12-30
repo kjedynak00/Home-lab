@@ -61,7 +61,7 @@ spec:
         - name: postgres
           securityContext:
             allowPrivilegeEscalation: false
-          image: postgres:16.16
+          image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
           imagePullPolicy: IfNotPresent
           ports:
             - name: postgres
@@ -184,7 +184,7 @@ spec:
         - name: redis
           securityContext:
             allowPrivilegeEscalation: false
-          image: redis:7.4.12-alpine
+          image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
           imagePullPolicy: IfNotPresent
           ports:
             - name: redis
@@ -265,7 +265,7 @@ spec:
         - name: docmost
           securityContext:
             allowPrivilegeEscalation: false
-          image: docmost/docmost:0.98.2 # pinned; to upgrade, change the tag here (back up Postgres first)
+          image: docmost/docmost:0.98.2@sha256:a1cb9a3350daeed0929217df75801962f60ad6552f471f03184eb1e5e5a438e5 # pinned; to upgrade, change the tag here (back up Postgres first)
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
