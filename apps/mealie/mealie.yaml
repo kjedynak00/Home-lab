@@ -48,7 +48,7 @@ spec:
             capabilities:
               drop: ["ALL"]
             allowPrivilegeEscalation: false
-          image: ghcr.io/mealie-recipes/mealie:v3.33.0
+          image: ghcr.io/mealie-recipes/mealie:v3.33.0@sha256:43e341f29ce3929e90ba3492e6f72046793bb18833d81138b0b0149903882392
           #imagePullPolicy: Always
           ports:
             - containerPort: 9000
