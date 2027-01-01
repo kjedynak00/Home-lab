@@ -26,7 +26,7 @@ spec:
         - name: kavita
           securityContext:
             allowPrivilegeEscalation: false
-          image: lscr.io/linuxserver/kavita:v0.9.1.4-ls136
+          image: lscr.io/linuxserver/kavita:v0.9.1.4-ls136@sha256:f30b05e51a96416742f4e731fdd073796f26a6331969b7bc19fc58ed793aecb0
           imagePullPolicy: IfNotPresent
           readinessProbe:
             httpGet:
